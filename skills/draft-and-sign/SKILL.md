@@ -19,10 +19,11 @@ description: Draft a new contract in GitLaw from a template or a description, re
    document comes back in `newFiles`: take its `fileId` and show its `url`.
 5. **Review with the user.** Read the draft with `read_document` and summarise it. For questions
    about whether terms are standard or risky, call `delegate` with the `fileId` and the question,
-   and present GitLaw's answer. Apply requested changes: a narrow change you can state exactly with
-   `read_document`, then `apply_operations` against the `revision` it returned; a change that
-   needs judgement with `delegate` and the `fileId`. Edits save directly unless the user asks for
-   tracked changes (`mode: "track_changes"`).
+   and present GitLaw's answer. Change the draft only when the user asks: if it departs from the
+   terms the user gave, point that out and ask before changing it. Apply requested changes: a
+   narrow change you can state exactly with `read_document`, then `apply_operations` against the
+   `revision` it returned; a change that needs judgement with `delegate` and the `fileId`. Edits
+   save directly unless the user asks for tracked changes (`mode: "track_changes"`).
 6. **Confirm signers.** Show the user each signer's name and email, listed in the order the
    parties appear in the document, and get an explicit yes. Signing emails go to people outside
    GitLaw.

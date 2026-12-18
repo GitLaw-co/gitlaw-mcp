@@ -21,6 +21,8 @@ Follow these rules when you use GitLaw tools:
    `read_document`, then `apply_operations` with the `revision` you read as `baseRevision`. The
    operations apply together or none do; `dryRun: true` checks a batch without saving. Never paste
    a whole document back. Accept or reject existing tracked changes only when the user asks.
+   Change a document only when the user asks: if it departs from what the user wants, point that
+   out and ask before changing it.
 5. **Use `delegate` for everything that needs GitLaw's AI.** Drafting a new document, a change in
    plain language that needs judgement or reaches across the document (bring terms in line with
    market, rewrite in another style, restructure, translate), and a returned Word file to add as
