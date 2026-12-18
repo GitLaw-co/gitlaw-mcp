@@ -22,8 +22,9 @@ description: Review a contract stored in GitLaw. Finds the document, asks GitLaw
 6. **Comment.** Ask the user which findings to record. For each, call `add_comment` with the
    `fileId`, a `quote` copied from `read_document`'s HtmlLite as plain text without the tags (a
    passage that occurs once, within one paragraph), and a short `body` naming the issue and the
-   suggested change. To comment on a pending tracked change, pass its `revId` (`data-rev-id` in
-   `read_document`) instead of `quote`. If an open thread already covers it, use
+   suggested change. To comment on a pending tracked change, pass its `revId` instead of `quote`: in
+   `read_document` it is `data-rev-id` on an inline `<ins>`/`<del>`, or `data-block-rev-id` on a
+   whole-block change. If an open thread already covers it, use
    `reply_to_comment` with its `threadId` instead. Comment before you edit: an edit can move a
    quoted passage.
 7. **Finish** by showing the document `url` and listing the comments you added.
@@ -32,7 +33,8 @@ If the user wants the changes made rather than flagged, ask whether they want th
 changes (a redline the counterparty can see) or saved directly; edits save directly by default.
 For changes that need judgement, such as bringing a clause in line with market, call `delegate`
 with the `fileId`, a `request` naming the changes, the same `chatId`, and `mode: "track_changes"`
-for a redline; show the user each change in its `savedFiles[].changes` with its `url`. For a
+for a redline. For a tracked edit, show the user each change in `savedFiles[].changes` with its
+`url`; for a direct save, tell the user the file was saved and show its `savedFiles[].url`. For a
 narrow change you can state exactly, call `read_document`, then `apply_operations` with its
 `revision` as `baseRevision` (and `mode: "track_changes"` for a redline). Make each change one way
 only.
