@@ -21,14 +21,17 @@ description: Draft a new contract in GitLaw from a template or a description, re
    about whether terms are standard or risky, call `delegate` with the `fileId` and the question,
    and present GitLaw's answer. Change the draft only when the user asks: if it departs from the
    terms the user gave, point that out and ask before changing it. Apply requested changes: a
-   narrow change you can state exactly with `read_document`, then `apply_operations` against the
-   `revision` it returned; a change that needs judgement with `delegate` and the `fileId`. Edits
-   save directly unless the user asks for tracked changes (`mode: "track_changes"`).
+   narrow change you can state exactly (wording, a clause inserted or deleted, formatting, lists,
+   table rows and columns added or removed, smart fields, accepting or rejecting changes the user
+   names) with `read_document`, then `apply_operations` against the `revision` it returned; a
+   change that needs judgement with `delegate` and the `fileId`. Edits save directly unless the
+   user asks for tracked changes (`mode: "track_changes"`).
 6. **Confirm signers.** Show the user each signer's name and email, listed in the order the
    parties appear in the document, and get an explicit yes. Signing emails go to people outside
    GitLaw.
 7. **Send.** Call `send_for_signature` with the `fileId` and the confirmed `signers`. If it
-   returns `VALIDATION_ERROR` because signature blocks are missing, tell the user what the error
-   says and give them the returned `url`. Use `fieldsAtBottom: true` only if the user asks.
+   returns `VALIDATION_ERROR` because the document has no signature block or signature line for each
+   signer, tell the user what the error says and give them the returned `url`. Use
+   `fieldsAtBottom: true` only if the user asks.
 8. **Track.** Keep the returned `requestId`. Use `get_signing_status` when the user asks about
    progress, and `export_signed_pdf` once the request is completed.

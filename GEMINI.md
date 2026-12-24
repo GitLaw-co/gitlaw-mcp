@@ -17,12 +17,15 @@ Follow these rules when you use GitLaw tools:
    a block id (`data-sid`) on every block and a `revision`. For a large document, read
    `view: "outline"` first, then `ids` for the parts you need.
 4. **Make narrow changes with `apply_operations`.** For a change you can state exactly (wording, a
-   clause inserted or deleted, smart fields, accepting or rejecting changes the user names), call
-   `read_document`, then `apply_operations` with the `revision` you read as `baseRevision`. The
-   operations apply together or none do; `dryRun: true` checks a batch without saving. Never paste
-   a whole document back. Accept or reject existing tracked changes only when the user asks.
-   Change a document only when the user asks: if it departs from what the user wants, point that
-   out and ask before changing it.
+   clause inserted or deleted, formatting, lists, table rows and columns added or removed, smart
+   fields, accepting or rejecting changes the user names), call `read_document`, then
+   `apply_operations` with the `revision` you read as `baseRevision`. The operations apply together
+   or none do; `dryRun: true` checks a batch without saving. Never paste a whole document back.
+   Accept or reject existing tracked changes only when the user asks. The one exception is
+   re-wording a change you made earlier (`data-rev-own="true"`): reject exactly your colliding
+   changes first in the same call, then write the edit against the text without them. Change a
+   document only when the user asks: if it departs from what the user wants, point that out and ask
+   before changing it.
 5. **Use `delegate` for everything that needs GitLaw's AI.** Drafting a new document, a change in
    plain language that needs judgement or reaches across the document (bring terms in line with
    market, rewrite in another style, restructure, translate), and a returned Word file to add as
@@ -36,8 +39,9 @@ Follow these rules when you use GitLaw tools:
    saved. Call `read_document` again and rebuild the batch against the new `revision`.
 8. **On `EDIT_REFUSED`, act on the reason; never retry blindly.** Nothing was saved. Read the
    `reasonCode` and `hint`, fix the batch, and only then send it again. `E-REVIEW-UNSAFE` means an
-   edit landed inside someone else's pending change: leave that change alone and tell the user
-   whose it is (`pendingChanges`). Errors arrive as JSON in the tool result's text.
+   edit landed inside a pending change (`pendingChanges`): leave someone else's change alone and
+   tell the user whose it is; re-word your own as in rule 4. Errors arrive as JSON in the
+   tool result's text.
 9. **Keep one conversation.** Take the `chatId` and `organizationId` from your first `delegate`
    result and pass both to every later `delegate` call in the session. Omit `chatId` only when the
    user wants a fresh chat or switches organization. Wait for one `delegate` call to finish before

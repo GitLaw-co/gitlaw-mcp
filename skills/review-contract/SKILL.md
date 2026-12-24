@@ -36,6 +36,7 @@ For changes that need judgement, such as bringing a clause in line with market, 
 with the `fileId`, a `request` naming the changes, the same `chatId`, and `mode: "track_changes"`
 for a redline. For a tracked edit, show the user each change in `savedFiles[].changes` with its
 `url`; for a direct save, tell the user the file was saved and show its `savedFiles[].url`. For a
-narrow change you can state exactly, call `read_document`, then `apply_operations` with its
-`revision` as `baseRevision` (and `mode: "track_changes"` for a redline). Make each change one way
-only.
+narrow change you can state exactly (wording, a clause inserted or deleted, formatting, lists,
+table rows and columns added or removed, smart fields, accepting or rejecting changes the user
+names), call `read_document`, then `apply_operations` with its `revision` as `baseRevision` (and
+`mode: "track_changes"` for a redline). Make each change one way only.

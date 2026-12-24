@@ -178,7 +178,7 @@ The server exposes 28 tools.
 
 | Group | Tool | Purpose |
 | --- | --- | --- |
-| Session | `guide` | How to use GitLaw's tools; call once at the start of a session |
+| Session | `guide` | Reference for GitLaw's workflows, tool choice, limits and error codes |
 | | `whoami` | The signed-in user, their organizations and default jurisdiction |
 | AI | `delegate` | Hand a request to GitLaw's assistant: questions, reviews, plain-language changes and drafts |
 | Editing | `read_document` | Read a document as HtmlLite with block ids, tracked changes and a `revision` |
