@@ -1,6 +1,6 @@
 {
   "name": "gitlaw",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Connect to GitLaw's hosted MCP server: draft contracts, negotiate with tracked changes, comment, and e-sign.",
   "mcpServers": {
     "gitlaw": {

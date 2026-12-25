@@ -162,25 +162,34 @@ url = "https://be-public-api.git.law/mcp"
 bearer_token_env_var = "GITLAW_API_KEY"
 ```
 
+`apply_operations` and `delegate` change documents and are marked destructive, so Codex asks
+before each call. To run Codex headless (for example `codex exec`), approve GitLaw's tools for
+the server:
+
+```toml
+[mcp_servers.gitlaw]
+url = "https://be-public-api.git.law/mcp"
+default_tools_approval_mode = "approve"
+```
+
 ## Tools
 
-The server exposes 29 tools.
+The server exposes 28 tools.
 
 | Group | Tool | Purpose |
 | --- | --- | --- |
-| Session | `guide` | How to use GitLaw's tools; call once at the start of a session |
+| Session | `guide` | Reference for GitLaw's workflows, tool choice, limits and error codes |
 | | `whoami` | The signed-in user, their organizations and default jurisdiction |
-| AI | `ask` | Ask GitLaw's legal assistant about a document or clause (read-only) |
-| | `draft_document` | Draft a new document with GitLaw's AI |
-| | `edit_document` | Change a document from a plain-language instruction, directly or as tracked changes |
+| AI | `delegate` | Hand a request to GitLaw's assistant: questions, reviews, plain-language changes and drafts |
+| Editing | `read_document` | Read a document as HtmlLite with block ids, tracked changes and a `revision` |
+| | `apply_operations` | Apply a batch of exact edits at a `revision`, directly or as tracked changes |
 | Documents | `create_document` | Create a document from a template, from markdown, or blank |
-| | `get_document` | Read a document as markdown, with tracked changes inline |
 | | `list_documents` | List documents page by page |
 | | `search_documents` | Search documents by title and summary |
 | | `search_templates` | Search GitLaw's public template library |
 | | `list_categories` | List template library categories |
-| | `create_upload` | Get an upload URL for a local `.docx` file |
-| | `import_docx` | Import a Word file as a new document |
+| | `create_upload` | Get an upload URL for a local PDF or `.docx` file |
+| | `import_file` | Import a PDF or Word file as a new document |
 | | `export_docx` | Export a document as a Word file |
 | | `share_document` | Share a document with people by email |
 | Folders | `create_folder` | Create a folder |
@@ -198,8 +207,9 @@ The server exposes 29 tools.
 | | `list_actions` | Reminders and to-dos raised from documents |
 | | `list_contacts` | People and companies found in documents |
 
-`ask`, `draft_document` and `edit_document` run GitLaw's AI and take from 30 seconds to several
-minutes.
+`delegate` runs GitLaw's AI and takes from 30 seconds to several minutes. `apply_operations`
+runs no AI: it saves the edits you send, and refuses a batch with `STALE_REVISION` when the
+document changed since `read_document`, or `EDIT_REFUSED` with a reason code.
 
 ## Example prompts
 
